@@ -39,11 +39,8 @@ h1{font-family:var(--round);font-weight:900;font-size:clamp(34px,7.4vw,64px);lin
 .cta:hover{background:var(--cobalt-dk);transform:translateY(-2px)}
 .cta:active{transform:translateY(1px)}
 .free{font-size:14px;color:var(--muted);margin-top:10px;font-weight:500}
-.asou{width:100%;max-width:330px;justify-self:center;display:block}
-.asou .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
-@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-.asou .arm{transform-box:view-box;transform-origin:292px 372px;animation:wave 3.4s ease-in-out infinite}
-@keyframes wave{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(14deg)}86%{transform:rotate(-4deg)}}
+ .asou{width:auto;max-width:100%;height:auto;max-height:440px;justify-self:center;display:block;transform-origin:50% 100%;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-1deg)}}
 
 /* demo slip */
 .demo{grid-column:1 / -1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:6px}
@@ -84,7 +81,7 @@ footer{font-size:13px;color:var(--muted);padding-block:22px 36px}
 @keyframes up{from{transform:translateY(50px);opacity:.5}to{transform:none;opacity:1}}
 @media (min-width:640px){.scrim{align-items:center}.sheet{border-bottom:5px solid var(--ink);border-radius:28px}}
 .sheet-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.sheet-top .face{width:64px;height:64px;flex:none}
+.sheet-top .face{width:64px;height:64px;flex:none;object-fit:cover;object-position:50% 8%;border-radius:50%;border:3px solid var(--ink);background:var(--pink)}
 .sheet h2{font-size:24px;margin:0}
 .x{appearance:none;border:3px solid var(--ink);background:var(--lime);color:var(--ink);width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
 .x svg{width:18px;height:18px}
@@ -105,7 +102,7 @@ footer{font-size:13px;color:var(--muted);padding-block:22px 36px}
 .sheet .cta{width:100%;justify-content:center;margin-top:8px}
 .sheet .cta:disabled{opacity:.7;cursor:progress}
 .done{text-align:center;padding-block:10px 6px}
-.done .face{width:120px;height:120px;margin:0 auto}
+.done .face{width:180px;height:auto;display:block;margin:0 auto}
 .bigstamp{display:inline-block;font-family:var(--round);font-weight:900;font-size:38px;color:var(--red);border:6px solid var(--red);border-radius:14px;padding:2px 18px;transform:rotate(-8deg);mix-blend-mode:multiply;animation:press .42s cubic-bezier(.3,1.6,.5,1) both;margin:6px 0 10px}
 @keyframes press{from{transform:rotate(-14deg) scale(1.9);opacity:0}60%{opacity:1}to{transform:rotate(-8deg) scale(1);opacity:1}}
 .done .cta{width:auto}
@@ -117,7 +114,7 @@ footer{font-size:13px;color:var(--muted);padding-block:22px 36px}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;padding-block:10px 28px}
   .bubble::after{right:62px;bottom:-30px;transform:skewX(-28deg) rotate(8deg);border-top:0;border-bottom:5px solid var(--ink)}
-  .asou{max-width:190px;margin-top:6px;justify-self:end;margin-right:8px}
+  .asou{max-height:260px;margin-top:6px;justify-self:end;margin-right:8px}
   .demo{margin-top:-120px;align-items:flex-end}
   .slip{width:calc(100% - 150px);min-width:210px}
   .demo-note{display:none}
@@ -126,44 +123,9 @@ footer{font-size:13px;color:var(--muted);padding-block:22px 36px}
   .panel:first-child{border-top:0}
   .promise{grid-template-columns:1fr}
 }
-@media (max-width:400px){.slip{width:100%;min-width:0}.demo{margin-top:-20px}.asou{max-width:150px}}
-@media (prefers-reduced-motion:reduce){.asou .eye,.asou .arm,.sheet,.bigstamp,.cta{animation:none;transition:none}}
+@media (max-width:400px){.slip{width:100%;min-width:0}.demo{margin-top:-20px}.asou{max-height:230px}}
+@media (prefers-reduced-motion:reduce){.asou,.sheet,.bigstamp,.cta{animation:none;transition:none}}
 </style>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="asou" viewBox="0 0 360 460">
-      <g stroke="#1a1a1a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M40 470 C40 372 96 330 180 330 C264 330 320 372 320 470 Z" fill="#fff"/>
-        <path d="M150 334 L180 372 L210 334" fill="#fff"/>
-        <path d="M170 368 L180 360 L190 368 L196 440 L180 456 L164 440 Z" fill="#2747e0"/>
-        <path d="M128 340 L150 420" fill="none" stroke="#d7f75b" stroke-width="10"/>
-        <path d="M128 340 L150 420" fill="none" stroke-width="3"/>
-        <rect x="112" y="414" width="64" height="44" rx="6" fill="#d7f75b"/>
-        <path d="M155 300 L155 336 C165 346 195 346 205 336 L205 300 Z" fill="#f6c9a0"/>
-        <ellipse cx="86" cy="212" rx="18" ry="24" fill="#f6c9a0"/>
-        <ellipse cx="274" cy="212" rx="18" ry="24" fill="#f6c9a0"/>
-        <ellipse cx="180" cy="206" rx="96" ry="104" fill="#f6c9a0"/>
-        <path d="M84 196 C74 112 128 82 182 84 C244 82 292 116 276 196 C262 158 238 144 206 150 C194 128 162 126 140 150 C118 140 98 162 84 196 Z" fill="#1a1a1a"/>
-        <path d="M186 88 C186 58 212 46 230 62" fill="none"/>
-        <path d="M128 172 Q146 160 164 170" fill="none" stroke-width="8"/>
-        <path d="M196 170 Q214 160 232 172" fill="none" stroke-width="8"/>
-      </g>
-      <ellipse class="eye" cx="148" cy="208" rx="10" ry="14" fill="#1a1a1a"/>
-      <ellipse class="eye" cx="212" cy="208" rx="10" ry="14" fill="#1a1a1a"/>
-      <circle cx="151" cy="203" r="3.5" fill="#fff"/><circle cx="215" cy="203" r="3.5" fill="#fff"/>
-      <circle cx="122" cy="240" r="15" fill="#ff8fa3" opacity=".75"/>
-      <circle cx="238" cy="240" r="15" fill="#ff8fa3" opacity=".75"/>
-      <path d="M152 252 Q180 296 208 252 Z" fill="#7a1f2b" stroke="#1a1a1a" stroke-width="6" stroke-linejoin="round"/>
-      <g class="arm" stroke="#1a1a1a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M268 372 C300 330 318 300 326 262 L356 270 C350 318 328 360 300 400 Z" fill="#fff"/>
-        <circle cx="342" cy="254" r="22" fill="#f6c9a0"/>
-        <rect x="326" y="178" width="34" height="56" rx="10" fill="#d8222b"/>
-        <rect x="314" y="224" width="58" height="22" rx="5" fill="#1a1a1a"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
 
 <div class="review" id="review" hidden>
   內部預覽：<b id="rvName">A 版</b>
@@ -189,7 +151,7 @@ footer{font-size:13px;color:var(--muted);padding-block:22px 36px}
           <div class="free" id="free"></div>
         </div>
       </div>
-      <svg class="asou" viewBox="0 0 360 460" role="img" aria-label="代言人阿數，一個舉住印章嘅香港打工仔"><use href="#asou"/></svg>
+      <img class="asou" id="asouImg" src="asou/asou_talk.webp" alt="代言人阿數，一個舉住紅色印章嘅香港打工仔">
       <div class="demo">
         <div class="slip" role="group" aria-label="示例">
           <div class="name"><span id="sname"></span><i>示例</i></div>
@@ -222,14 +184,14 @@ footer{font-size:13px;color:var(--muted);padding-block:22px 36px}
     </div>
   </main>
 
-  <footer>講好數 · 產品開發中，暫未推出。頁面上嘅人名同金額全部係示例；阿數係講好數嘅原創代言角色。登記資料只用嚟通知試用同做產品研究。</footer>
+  <footer>講好數 · 產品開發中，暫未推出。頁面上嘅人名同金額全部係示例；阿數係講好數嘅原創代言角色（AI 輔助繪製）。登記資料只用嚟通知試用同做產品研究。</footer>
 </div>
 
 <div class="scrim" id="scrim" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
     <form id="form" novalidate>
       <div class="sheet-top">
-        <svg class="face" viewBox="70 50 220 240" aria-hidden="true"><use href="#asou" width="360" height="460"/></svg>
+        <img class="face" src="asou/asou_wink.webp" alt="">
         <h2 id="shTitle" style="flex:1">多謝你有興趣！</h2>
         <button class="x" type="button" id="close" aria-label="關閉"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
@@ -260,7 +222,7 @@ footer{font-size:13px;color:var(--muted);padding-block:22px 36px}
       <button class="cta" type="submit" id="submit"><span>登記搶先試</span></button>
     </form>
     <div class="done" id="done" hidden>
-      <svg class="face" viewBox="70 50 220 240" aria-hidden="true"><use href="#asou" width="360" height="460"/></svg>
+      <img class="face big" src="asou/asou_stamp.webp" alt="">
       <div><span class="bigstamp">已登記</span></div>
       <h2>阿數記低咗你！</h2>
       <p class="note">推出試用版嘅時候，我哋會第一時間通知你。</p>
@@ -279,6 +241,7 @@ const FORM = {
 
 const VARIANTS = ["a", "b", "c", "d"];
 const LABEL = { a: "A 版", b: "B 版", c: "C 版", d: "D 版" };
+const POSE = { a: "talk", b: "shy", c: "talk", d: "bill" };
 const COPY = {
   a: { hook: "問朋友借錢，<br>唔知點開口？", lede: "寫低借幾多、用嚟做咩、幾時還，整一份提案發畀朋友。佢睇得清楚，借得安心；你亦唔使吞吞吐吐。",
        cta: "整一份借錢提案", free: "免費 · 唔經手你啲錢 · 唔收利息",
@@ -316,6 +279,7 @@ function pickVariant(){
 function applyVariant(){
   const c = COPY[variant];
   $("hook").innerHTML = c.hook;
+  $("asouImg").src = `asou/asou_${POSE[variant]}.webp`;
   $("lede").textContent = c.lede;
   $("free").textContent = c.free;
   document.querySelectorAll(".ctat").forEach(el => { el.textContent = c.cta; });
